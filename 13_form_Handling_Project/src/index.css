@@ -1,40 +1,29 @@
 @import "tailwindcss";
 
-body{
+body {
   background-color: rgb(24, 23, 23);
+  margin: 0;
+  padding: 0;
+  overflow: hidden; 
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-.main .left{
-  width: 12%;
-  height: 100vh;
-  border-right: 3px solid grey;
+/* Custom Scrollbar for all scrolling elements */
+::-webkit-scrollbar {
+  width: 6px;
 }
-
-.main .right{
-  width: 88%;
-  height: 100vh;
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px; /* Slightly wider scrollbar on desktop */
+  }
 }
-
-.left .brand{
-  display: flex;
-  justify-content: center;
-  padding: 6px 10px;
-  
+::-webkit-scrollbar-track {
+  background: transparent;
 }
-
-.right .notes{
-  background: #939191;
-  width: 25%;
-  height: 300px;
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
   border-radius: 10px;
-  outline: 4px solid rgb(58, 57, 57);
 }
-
-/* @media screen and (min-width: 720px) {
-  .left{
-    width: 20%;
-  }
-  .right{
-    width: 60%;
-  }
-} */
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
