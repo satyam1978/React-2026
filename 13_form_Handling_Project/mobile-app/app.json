@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "DryPad",
+    "slug": "drypad-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": { "backgroundColor": "#0e1018" },
+    "android": { "package": "com.drypad.mobile" },
+    "ios": { "bundleIdentifier": "com.drypad.mobile" }
+  }
+}

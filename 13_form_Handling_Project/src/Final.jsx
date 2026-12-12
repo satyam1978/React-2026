@@ -10,6 +10,7 @@ import {
   Settings,
   Ghost,
   SearchX,
+  RefreshCw,
 } from "lucide-react";
 
 import {
@@ -18,9 +19,9 @@ import {
   secureEncrypt,
   secureDecrypt,
 } from "./utils/helpers";
-import AuthScreen from "./components/AuthScreen";
-import LockScreen from "./components/LockScreen";
-import SettingsModal from "./components/SettingsModal";
+import AuthScreen from "./screen/authScreen/AuthScreen";
+import LockScreen from "./screen/authScreen/LockScreen";
+import SettingsModal from "./screen/notesScreen/components/SettingsModal";
 
 const App = () => {
   const [drypadAlert, setDrypadAlert] = useState({ show: false, message: "" });
@@ -151,27 +152,41 @@ const App = () => {
     try {
       const token = localStorage.getItem("drypad-jwt");
       const headers = { "Content-Type": "application/json" };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+        headers["X-Auth-Token"] = token;
+      }
 
       const response = await fetch(API_URL, {
         method: "POST",
         headers: headers,
         credentials: "include",
-        body: JSON.stringify({ action, ...payload }),
+        body: JSON.stringify({ action, ...payload, ...(token ? { token } : {}) }),
       });
 
-      const data = await response.json();
+      const responseText = await response.text();
+      let data;
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        console.error("API returned a non-JSON response", {
+          status: response.status,
+        });
+        return {
+          success: false,
+          error: `The server returned an invalid response (HTTP ${response.status}).`,
+        };
+      }
 
-      if (
-        data.error === "Unauthorized" ||
-        data.error === "Session expired from another login"
-      ) {
-        handleLogout();
-        showAlert(
-          data.error === "Unauthorized"
-            ? "Session expired. Please log in again."
-            : "Logged out: You signed into this device type elsewhere.",
+      const errorMessage =
+        typeof data?.error === "string" ? data.error.trim() : "";
+      const isAuthError =
+        /unauthorized|(?:session|token).*(?:expired|invalid)|invalid.*token/i.test(
+          errorMessage,
         );
+      if (isAuthError) {
+        handleLogout();
+        showAlert("Session expired or invalid. Please log in again.");
       }
       return data;
     } catch (error) {

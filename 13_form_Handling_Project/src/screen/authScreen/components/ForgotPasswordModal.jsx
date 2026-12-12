@@ -1,4 +1,3 @@
-// src/components/ForgotPasswordModal.jsx
 import React, { useState } from "react";
 import { X, ArrowLeft, Mail, Lock, KeyRound } from "lucide-react";
 
